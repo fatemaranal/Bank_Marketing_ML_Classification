@@ -11,7 +11,7 @@ df.columns = (
 )
 duplicates=df.duplicated().sum()
 
-print(f"Duplicates:{duplicates}")
+print(f"Duplicates:{duplicates}")   
 df=df.drop_duplicates()
 for col in df.select_dtypes(include="object").columns:
     df[col]=df[col].str.strip().str.lower()
@@ -21,5 +21,6 @@ df=df[df["y"].isin(["yes","no"])]
 df.to_csv(PROCESSED_DIR/ "bank_cleaned.csv",
           index=False)
 print("\n cleaning completed")
+
 
 
