@@ -6,7 +6,7 @@ from sklearn.pipeline import Pipeline
 def create_features(df):
     df=df.copy()
     df["previously_contacted"]=(
-        df["pdays"]!=-1
+        df["pdays"] !=-1
     ).astype(int)
     df=df.drop(columns=["duration"],errors="ignore")
     return df
